@@ -22,4 +22,6 @@ The WASM build of the engine is available online at
 
 # Discussion
 
-The engine can be discussed at [easychess Discord](https://discord.gg/RKJDzJj).
+The engine can be discussed live at
+
+[easychess Discord](https://discord.gg/RKJDzJj)
