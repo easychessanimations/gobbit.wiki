@@ -10,3 +10,10 @@ Go language bitboard multi variant chess analysis engine.
 
 - The engine was inspired by an existing bitboard Go language engine (Zurichess)[https://bitbucket.org/zurichess/zurichess/src/master/] which is listed on (CCRL)[https://ccrl.chessdom.com/ccrl/4040/cgi/engine_details.cgi?print=Details&each_game=1&eng=Zurichess%20Neuchatel%2064-bit] and rated 2800 there. Many ideas were taken over, however not slavishly.
 
+# Variants
+
+Supported variants are Standard, (8-Piece)[https://www.chessvariants.com/rules/8-piece-chess] and Atomic.
+
+# Online
+
+The WASM build of the engine is available online
