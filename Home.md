@@ -19,3 +19,7 @@ Supported variants are Standard, [8-Piece](https://www.chessvariants.com/rules/8
 The WASM build of the engine is available online at
 
 [https://gobbitengine.netlify.app/](https://gobbitengine.netlify.app/)
+
+# Discussion
+
+The engine can be discussed at [easychess Discord](https://discord.gg/RKJDzJj).
