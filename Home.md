@@ -1,27 +1,46 @@
-# gobbit
+*shortcuts* for easy usage of gobbit from the command line
 
-Go language bitboard multi variant chess analysis engine.
+**command aliases**
 
-# Motivation
+the engine defines command aliases for certain frequently used uci commands
 
-- When you want to analyze a variant it is tempting to modify an existing engine, but this carries risks and difficulties. I wanted an engine that I fully understand and is general enough so that it can accomodate many variants.
+<https://github.com/easychessanimations/gobbit/blob/c01d8bcd5f9896fdbd3b157ca17d36e972de3444/maincommon.go#L6>
 
-- Portablity is important for me. Go is a very portable language, building for a given platform takes setting two environment variables before running the build command ( the same is not true for C/C++, building for Linux under Windows is close to impossible ). Go is also pretty low level ( though not as low as C/C++), so it allows creating a fast native executable. Go compiler supports WASM, so porting the engine to the browser is easy.
+```
+var UCI_COMMAND_ALIASES = map[string]string{
+    "vs" : "setoption name UCI_Variant value Standard",
+    "ve" : "setoption name UCI_Variant value Eightpiece",
+    "va" : "setoption name UCI_Variant value Atomic",
+}
+```
 
-- The engine was inspired by an existing bitboard Go language engine [Zurichess](https://bitbucket.org/zurichess/zurichess/src/master/) which is listed on [CCRL](https://ccrl.chessdom.com/ccrl/4040/cgi/engine_details.cgi?print=Details&each_game=1&eng=Zurichess%20Neuchatel%2064-bit) and rated 2800 there. Many ideas were taken over, however not slavishly.
+notably to set the variant to Eightpiece, type
 
-# Variants
+```
+ve
+```
 
-Supported variants are Standard, [8-Piece](https://www.chessvariants.com/rules/8-piece-chess) and Atomic.
+**engineconfig.txt**
 
-# Online
+you can save a text file called `engineconfig.txt` in the directory where `gobbit` executabale resides
 
-The WASM build of the engine is available online at
+uci commands and gobbit commands / command aliases listed in this file will be executed upon engine startup ( empty lines are not allowed )
 
-[https://gobbitengine.netlify.app/](https://gobbitengine.netlify.app/)
+so if you are regularly analyzing a position, or playing a game, you can set this up in `engineconfig.txt` like
 
-# Discussion
+```
+ve
+position startpos moves g1f3 d7d5
+```
 
-The engine can be discussed live at
+which would set the variant to Eightpiece and play the moves 1. Nf3 d5 on every engine startup
 
-[easychess Discord](https://discord.gg/RKJDzJj)
+**matein4.txt**
+
+if you save
+
+<https://raw.githubusercontent.com/easychessanimations/gobbit/master/matein4.txt>
+
+as `matein4.txt` in the engine directory
+
+then typing `u` will give you a random mate in 4 puzzle; to start solving it, type `g`
